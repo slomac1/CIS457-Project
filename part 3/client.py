@@ -1,6 +1,6 @@
 from socket import *
 import threading
-from threadWorker import receiveMessages
+from threadClientWorker import receiveMessages
 
 # Client socket setup
 serverName = 'localhost'
