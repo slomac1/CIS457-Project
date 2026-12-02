@@ -3,7 +3,9 @@ import threading
 from threadClientWorker import receiveMessages
 
 # Client socket setup
-serverName = 'localhost'
+serverName = input("Enter server address (default: localhost): ")
+if not serverName:
+    serverName = 'localhost'
 serverPort = 12000
 clientSocket = socket(AF_INET, SOCK_STREAM)
 clientSocket.connect((serverName, serverPort))

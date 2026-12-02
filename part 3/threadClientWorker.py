@@ -3,6 +3,8 @@ def receiveMessages(sock):
         # Continuously listen for incoming messages from the socket
         try:
             receivingMessage = sock.recvfrom(2048)
+            if not receivingMessage:
+                break
             print(receivingMessage[0].decode())
         # Listener closes if an error occurs
         except:
