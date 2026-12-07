@@ -5,7 +5,8 @@ def receiveMessages(sock, addr, running, clientMessages, clientConnections):
         # Continuously listen for incoming messages from the socket
         try:
             receivingMessage = sock.recvfrom(2048)
-            if not receivingMessage:
+            if not receivingMessage[0]: 
+                # Added the [0] to allow server to detect that a client disconnected and stop client's recieving thread
                 print(f"Connection closed by {addr}.")
                 break
             clientMessages.append((sock, receivingMessage[0].decode()))
